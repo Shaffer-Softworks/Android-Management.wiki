@@ -57,5 +57,5 @@ Restart Home Assistant, reproduce the issue, then check **Settings → System �
 
 ## See also
 
-- [Main README](../README.md) – Installation (HACS/manual), entities, services reference
+- [Main README](https://github.com/Shaffer-Softworks/Android-Management/blob/main/README.md) – Installation (HACS/manual), entities, services reference
 - [Android Management API (Google)](https://developers.google.com/android/management) – Official API docs
