@@ -17,7 +17,7 @@ Tips and best practices after the Android Management API integration is configur
 To enroll a new Android device using the QR code:
 
 1. **Open the QR code in Home Assistant** — Go to **Settings** → **Devices & Services**, select your **Android Management API** integration, then open the **Enrollment QR Code** image entity. The QR code is generated (or refreshed) when you open the entity; each token is valid for 24 hours.
-2. **Prepare the Android device** — Factory reset the device (or start with a device that has not been set up). During the initial setup wizard, choose the option to **Set up as work device** or **Enroll with QR code** (wording may vary by manufacturer and Android version). If you don't see an enrollment option, **tap the setup screen several times** (e.g. six times on the Welcome screen) to reveal the QR code scanner.
+2. **Prepare the Android device** — Factory reset the device (or start with a device that has not been set up). During the initial setup wizard, choose the option to **Set up as work device** or **Enroll with QR code** (wording may vary by manufacturer and Android version). If you don’t see an enrollment option, **tap the setup screen several times** (e.g. six times on the Welcome screen) to reveal the QR code scanner.
 3. **Scan the QR code** — When prompted, scan the QR code displayed in Home Assistant (e.g. on your computer or phone screen). The device will enroll in your enterprise and apply the policy configured for new enrollments.
 4. **Verify** — The new device will appear under your integration after the next coordinator poll (about 60 seconds). You can then assign or adjust its policy via the integration or Options flow.
 
@@ -27,7 +27,7 @@ For custom token duration or to get token data programmatically (e.g. for NFC or
 
 ## Device list and polling
 
-- The integration uses a **DataUpdateCoordinator** that polls the Android Management API about **every 60 seconds**.
+- The integration uses a **DataUpdateCoordinator** that polls the Android Management API. The **scan interval** (default 60 seconds) can be changed in **Configure** → **General**.
 - Newly enrolled devices appear after the next poll; removed or wiped devices disappear after the next update.
 - If a device doesn’t show up, confirm it’s enrolled in the same enterprise and that the service account has access to that enterprise.
 
@@ -43,8 +43,7 @@ For custom token duration or to get token data programmatically (e.g. for NFC or
 
 ## Buttons and device state
 
-- Per-device **buttons** (Reboot, Lock, Reset Password, Factory Reset, Unenroll, Relinquish Ownership) send commands through the API. The device must be **ACTIVE** (or in a state that accepts the command) for the action to apply.
-- **Device tracker** entities map `ACTIVE` to `home` (online) and other states to `not_home` (offline).
+- Per-device **buttons** (Reboot, Lock, Reset Password, Factory Reset, Unenroll, Relinquish Ownership, Clear app data) send commands through the API. The device must be **ACTIVE** (or in a state that accepts the command) for the action to apply. **Clear app data** uses the package names configured in **Configure** → **General**.
 
 ---
 
